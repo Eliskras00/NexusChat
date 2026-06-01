@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusChat - Real-Time Communication Platform</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #38bdf8;
+            --primary-hover: #0284c7;
+            --instagram-color: #e1306c;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --inner-bg: rgba(15, 23, 42, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border: 1px solid #334155;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+            letter-spacing: -0.05em;
+        }
+
+        .author {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            line-height: 1.6;
+        }
+
+        .author span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .location {
+            font-size: 0.8rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Grid Section for Features and How It Works */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        @media (max-width: 580px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .grid-box {
+            background: var(--inner-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+        }
+
+        .grid-box h3 {
+            font-size: 1.05rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .item-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .bullet {
+            color: var(--primary);
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .step-num {
+            background: #334155;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+            margin-top: 2px;
+        }
+
+        .btn-login {
+            display: inline-block;
+            width: 100%;
+            background-color: var(--primary);
+            color: #0f172a;
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 14px 0 rgba(56, 189, 248, 0.3);
+            margin-bottom: 15px;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-hover);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px 0 rgba(2, 132, 199, 0.4);
+        }
+
+        .btn-contact {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background-color: transparent;
+            color: #cbd5e1;
+            padding: 12px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .btn-contact:hover {
+            border-color: var(--instagram-color);
+            color: #ffffff;
+            background-color: rgba(225, 48, 108, 0.1);
+        }
+
+        .btn-contact svg {
+            margin-right: 8px;
+            fill: currentColor;
+            width: 18px;
+            height: 18px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="logo">NexusChat</div>
+        <div class="author">
+            Developed by: <span>Elis Krasniqi</span><br>
+            <span class="location">📍 Suharekë, Kosovo</span>
+        </div>
+        
+        <p class="tagline">Explore a secure, fast, and real-time communication platform designed for modern environments.</p>
+        
+        <!-- Grid for Features & Guide -->
+        <div class="dashboard-grid">
+            
+            <!-- Box 1: Core Functions -->
+            <div class="grid-box">
+                <h3>Key Features</h3>
+                <ul class="item-list">
+                    <li><span class="bullet">✓</span> <strong>Real-Time Messaging:</strong> Instant chat refresh with ultra-low latency.</li>
+                    <li><span class="bullet">✓</span> <strong>Secure Auth:</strong> Protected login and session handling database.</li>
+                    <li><span class="bullet">✓</span> <strong>Channels & Rooms:</strong> Dedicated spaces for structured team conversations.</li>
+                    <li><span class="bullet">✓</span> <strong>Adaptive UI:</strong> Seamless experience across mobile and desktop.</li>
+                </ul>
+            </div>
+
+            <!-- Box 2: How to Use -->
+            <div class="grid-box">
+                <h3>How It Works</h3>
+                <ul class="item-list">
+                    <li><span class="step-num">1</span> Launch the app using the main action button below.</li>
+                    <li><span class="step-num">2</span> Create a new profile or log in with your credentials.</li>
+                    <li><span class="step-num">3</span> Join an existing chatroom or start a private session.</li>
+                    <li><span class="step-num">4</span> Start messaging instantly with friends or team members.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Main Action Button -->
+        <a href="https://nexuschat-51152.firebaseapp.com/login" target="_blank" class="btn-login">Launch Application</a>
+
+        <!-- Instagram Contact Button -->
+        <a href="https://www.instagram.com/eliskrasniqi04" target="_blank" class="btn-contact">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            Connect on Instagram (@eliskrasniqi04)
+        </a>
+
+        <div class="footer">
+            &copy; 2026 NexusChat. Designed and Developed by Elis Krasniqi.
+        </div>
+    </div>
+
+</body>
+</html>
